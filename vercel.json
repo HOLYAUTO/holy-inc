@@ -4,6 +4,20 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "rewrites": [
-    { "source": "/((?!assets/|og/|.*\\.[a-zA-Z0-9]+$).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!assets/|og/|\\.well-known/|.*\\.[a-zA-Z0-9]+$).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
   ]
 }
